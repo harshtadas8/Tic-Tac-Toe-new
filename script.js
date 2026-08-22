@@ -88,12 +88,12 @@ const checkwinner = () => {
 
         if (pos1 === "O") {
           console.log(countp1);
-          countp1 = countp1 + 0.5;
+          countp1 += 1;
           console.log(countp1);
           turncard.innerHTML = `<b>Player 1 Won!</b>`;
           p1score.innerHTML = `<b>${countp1}</b>`;
         } else {
-          countp2 = countp2 + 0.5;
+          countp2 += 1;
           turncard.innerHTML = `<b>Player 2 Won!</b>`;
           p2score.innerHTML = `<b>${countp2}</b>`;
         }
@@ -119,7 +119,6 @@ btn.forEach((btn) => {
       p1turn = true;
       turnshow();
     }
-    checkwinner();
     btn.disabled = true;
     count++;
     let win = checkwinner();
@@ -158,6 +157,15 @@ modres.addEventListener("click", () => {
 
   for (let but of btn) {
     but.disabled = false;
+    but.innerText = "";
+    turncard.innerHTML = "<b>Player 1's Turn</b>";
+  }
+  modal.classList.add("hide");
+});
+
+cancel.addEventListener("click", () => {
+  modal.classList.add("hide");
+});sabled = false;
     but.innerText = "";
     turncard.innerHTML = "<b>Player 1's Turn<b/>";
   }
