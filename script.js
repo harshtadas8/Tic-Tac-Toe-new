@@ -8,7 +8,10 @@ let p1score = document.querySelector("#p1s");
 let p2score = document.querySelector("#p2s");
 let modal = document.querySelector("#modal");
 let modres = document.querySelector("#modres");
+===
 let cancel = document.querySelector("#cancel");
+const turnscoreDiv = document.querySelector(".turnscore");
+turnscoreDiv.classList.remove("hide");
 
 /*declaring some helping variables, turnO is for showing turn is of player1 having symbol "O", count is for countinng the number of moves*/
 let turnO = true;
@@ -40,7 +43,8 @@ const showwinner = (winner) => {
     for (let but of btn) {
       but.disabled = false;
       but.innerText = "";
-      turncard.innerHTML = "<b>Player 1's Turn<b/>";
+===
+      turncard.innerHTML = "<b>Player 1's Turn</b>";
     }
     modal.classList.add("hide");
   }, 5000);
@@ -49,6 +53,8 @@ const showwinner = (winner) => {
 /*this function resets scores or leaderboard showing player's turn also,disabling the bubttons after reseting*/
 const resetscores = () => {
   count = 0;
+  countp1 = 0;
+  countp2 = 0;
   p1score.innerHTML = "<b>0</b>";
   p2score.innerHTML = "<b>0</b>";
   turncard.innerHTML = "<b>Player 1's Turn</b>";
@@ -140,7 +146,8 @@ const drawcond = () => {
     for (let but of btn) {
       but.disabled = false;
       but.innerText = "";
-      turncard.innerHTML = "<b>Player 1's Turn<b/>";
+===
+      turncard.innerHTML = "<b>Player 1's Turn</b>";
     }
     modal.classList.add("hide");
   }, 5000);
@@ -151,6 +158,7 @@ resscobtn.addEventListener("click", resetscores);
 resetbtn.addEventListener("click", () => {
   modal.classList.remove("hide");
 });
+===
 modres.addEventListener("click", () => {
   turnO = true;
   count = 0;
@@ -158,7 +166,8 @@ modres.addEventListener("click", () => {
   for (let but of btn) {
     but.disabled = false;
     but.innerText = "";
-    turncard.innerHTML = "<b>Player 1's Turn</b>";
+  }
+  modal.classList.add("hide");   turncard.innerHTML = "<b>Player 1's Turn</b>";
   }
   modal.classList.add("hide");
 });
