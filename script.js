@@ -40,7 +40,7 @@ const showwinner = (winner) => {
     for (let but of btn) {
       but.disabled = false;
       but.innerText = "";
-      turncard.innerHTML = "<b>Player 1's Turn<b/>";
+      turncard.innerHTML = "<b>Player 1's Turn</b>";
     }
     modal.classList.add("hide");
   }, 5000);
@@ -140,7 +140,7 @@ const drawcond = () => {
     for (let but of btn) {
       but.disabled = false;
       but.innerText = "";
-      turncard.innerHTML = "<b>Player 1's Turn<b/>";
+      turncard.innerHTML = "<b>Player 1's Turn</b>";
     }
     modal.classList.add("hide");
   }, 5000);
@@ -151,14 +151,21 @@ resscobtn.addEventListener("click", resetscores);
 resetbtn.addEventListener("click", () => {
   modal.classList.remove("hide");
 });
+cancel.addEventListener("click", () => {
+  modal.classList.add("hide");
+});
 modres.addEventListener("click", () => {
   turnO = true;
   count = 0;
+  p1turn = true;
 
   for (let but of btn) {
     but.disabled = false;
     but.innerText = "";
     turncard.innerHTML = "<b>Player 1's Turn</b>";
+  }
+  modal.classList.add("hide");
+});   turncard.innerHTML = "<b>Player 1's Turn</b>";
   }
   modal.classList.add("hide");
 });
